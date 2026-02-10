@@ -22,6 +22,12 @@ export const saveBooking = (booking) => {
 
 export const getBookings = () => JSON.parse(localStorage.getItem('bookings') || '[]');
 
+export const deleteBooking = (bookingId) => {
+    const bookings = getBookings();
+    const filteredBookings = bookings.filter(booking => booking.id !== bookingId);
+    localStorage.setItem('bookings', JSON.stringify(filteredBookings));
+};
+
 export const getUserBookings = () => {
     const currentUser = getCurrentUser();
     if (!currentUser) return [];
